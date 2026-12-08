@@ -36,7 +36,34 @@ npx --yes serve -l 8765
 # open http://127.0.0.1:8765/index.html?preview=1
 ```
 
-Requires Node.js 18+ (CI uses 22).
+Requires Node.js 22.12 or newer (`electron` in `package.json` declares that). CI uses Node 22.
+
+## Project structure
+
+```
+main.js                  Electron main process (package.json "main"): HTTP, then TCP port 26
+preload.js               contextBridge IPC for the window
+index.html               Shell: Control, Adjust, DALI, EM Dali, Keypad, Setup
+renderer.js              Page behavior
+style.css                Layout
+gateway-http.js          POST /gateway? and when to skip HTTP
+gateway-tcp.js           One TCP session, FIN-close (the NPU allows four)
+gateway-protocol.js      Replies, scene events, /info CSV (also loaded in the page)
+em-dali.js               IEC 62386-202 emergency commands (also loaded in the page)
+assets/                  Logo and icons
+build/                   electron-builder icon (build/icon.ico)
+docs/gateway-interface.md
+gateway_readme.md        Long command list
+GatewayPDFs/             Mode Lighting Volumes 1–3
+scripts/changelog-notes.js
+test/                    node:test files (npm test)
+.github/workflows/       test.yml on push to main and on pull requests; release.yml on v* tags
+package.json             Version, scripts, Windows portable build (1.5.1)
+CHANGELOG.md
+LICENSE
+```
+
+Scripts in `package.json`: `start` (`electron .`), `test` (`node --test test/*.test.js`), `pack` (unpacked dir), `dist` and `build` (unsigned Windows portable x64, no installer), `changelog`. Packaged output goes to `dist/` and is not committed.
 
 ## Tests
 
