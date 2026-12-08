@@ -49,7 +49,7 @@ test('README points at the live repo, changelog, and MIT license', () => {
 });
 
 test('Dependabot stack is on current majors', () => {
-  assert.equal(pkg.devDependencies.electron, '^44.4.1');
+  assert.equal(pkg.devDependencies.electron, '^45.6.0');
   assert.equal(pkg.devDependencies['electron-builder'], '^26.18.0');
   assert.equal(pkg.dependencies, undefined);
   const release = fs.readFileSync(path.join(root, '.github/workflows/release.yml'), 'utf8');

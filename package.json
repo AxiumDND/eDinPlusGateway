@@ -12,7 +12,7 @@
     "changelog": "node scripts/changelog-notes.js"
   },
   "devDependencies": {
-    "electron": "^44.4.1",
+    "electron": "^45.6.0",
     "electron-builder": "^26.18.0"
   },
   "build": {
